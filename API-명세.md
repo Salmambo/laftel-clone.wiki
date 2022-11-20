@@ -1,14 +1,26 @@
-### 회원가입
+## 로그인 페이지
+### 로그인
 ```javascript
-POST BODY {
+RES POST BODY {
   email,
   password
 }
 ```
 
+## 회원가입 페이지
+### 회원가입
+```javascript
+RES POST BODY {
+  email,
+  password
+}
+```
+## 메인 페이지
+밑에 API를 한번에 묶어서 서버에서 응답
+
 ### 메인 슬라이드
 ```javascript
-GET {
+RES GET {
   mainImg,
   subImg,
   desc,
@@ -18,7 +30,7 @@ GET {
 
 ### 요일별 신작
 ```javascript
-GET {
+RES GET {
   day: [
     {
       id,
@@ -31,7 +43,7 @@ GET {
 
 ### 테마별 애니
 ```javascript
-GET {
+RES GET {
   theme: [
     {
       id,
@@ -44,7 +56,7 @@ GET {
 
 ### 인기 애니
 ```javascript
-GET {
+RES GET {
   realTime: [
     {
       id,
