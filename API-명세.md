@@ -5,3 +5,24 @@ POST BODY {
   password
 }
 ```
+
+### 메인 슬라이드
+```javascript
+GET {
+  mainImg,
+  subImg,
+  desc,
+  buttonText,
+}
+
+### 요일별 신작
+GET {
+  day: [
+    {
+      id,
+      img,
+      title,
+    }
+  ]
+}
+```
