@@ -15,7 +15,9 @@ GET {
   buttonText,
 }
 
+
 ### 요일별 신작
+```javascript
 GET {
   day: [
     {
