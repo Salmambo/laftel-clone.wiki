@@ -1,1 +1,1 @@
-Welcome to the laftel-clone wiki!
+매일 저녁 9시 디코 회의
