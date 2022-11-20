@@ -14,12 +14,45 @@ GET {
   desc,
   buttonText,
 }
-
+```
 
 ### 요일별 신작
 ```javascript
 GET {
   day: [
+    {
+      id,
+      img,
+      title,
+    }
+  ]
+}
+```
+
+### 테마별 애니
+```javascript
+GET {
+  theme: [
+    {
+      id,
+      img,
+      title,
+    }
+  ]
+}
+```
+
+### 인기 애니
+```javascript
+GET {
+  realTime: [
+    {
+      id,
+      img,
+      title,
+    }
+  ],
+  week: [
     {
       id,
       img,
