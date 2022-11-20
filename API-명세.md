@@ -21,6 +21,7 @@ RES POST BODY {
 ### 메인 슬라이드
 ```javascript
 RES GET {
+  id,
   mainImg,
   subImg,
   desc,
@@ -36,6 +37,7 @@ RES GET {
       id,
       img,
       title,
+      badge: []
     }
   ]
 }
@@ -49,6 +51,7 @@ RES GET {
       id,
       img,
       title,
+      badge: []
     }
   ]
 }
@@ -62,6 +65,7 @@ RES GET {
       id,
       img,
       title,
+      badge: []
     }
   ],
   week: [
@@ -69,7 +73,57 @@ RES GET {
       id,
       img,
       title,
+      badge: []
     }
+  ]
+}
+```
+
+## 메인 페이지, 태그 검색 페이지
+### 태그 검색, 검색 API
+```javascript
+REQ GET
+header["genre"] = ["drama", "comic"]
+```
+안되면 파라미터로 변경
+```javascript
+RES GET {
+  animes: [
+    {
+      id,
+      img,
+      title,
+      badge: []
+    }
+  ]
+}
+```
+
+## 디테일 페이지
+### 디테일 API
+```javascript
+RES GET {
+  img
+  title,
+  star,
+  genre,
+  age,
+  story,
+  tags: []
+  episodes: [
+    {
+      titile,
+      date,
+      src
+    }
+  ],
+  comments: [
+    name,
+    date,
+    star,
+    comment,
+    production,
+    release
   ]
 }
 ```
