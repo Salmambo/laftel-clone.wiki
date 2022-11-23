@@ -40,6 +40,8 @@ const infoSchema = new Schema(
     isMain: Boolean,
     // 대문 슬라이드로 쓰일 때 들어갈 제목 이미지
     subImg: String,
+    // 대문 슬라이드로 쓰일 때 들어갈 한 줄 소개
+    desc: String,
     // 평균 평점
     stars: { type: Number, required: true, default: 0 },
     // 누적 조회수
