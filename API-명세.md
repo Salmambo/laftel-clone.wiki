@@ -16,67 +16,54 @@ RES POST BODY {
 }
 ```
 ## 메인 페이지
-밑에 API를 한번에 묶어서 서버에서 응답
 
-### 메인 슬라이드
+### GET /api/main
 ```javascript
-RES GET {
-  id,
-  mainImg,
-  subImg,
-  desc,
-  buttonText,
-}
-```
-
-### 요일별 신작
-```javascript
-RES GET {
-  day: [
-    {
-      id,
-      img,
-      title,
-      badge: []
+res.status(200).json(
+     {
+          slides : [
+            {
+              id : String,
+              image : String,
+              subImg : String,
+              desc : String,
+              buttonText: String,
+            }, .......
+          ],
+          days : [
+            {
+              id : String,
+              image : String,
+              title : String,
+              isOnly : Boolean,
+              isDubbing : Boolean,
+              isUncut : Boolean,
+              updateDay : String,
+            }, ........
+          ],
+          themes : [
+            {
+              id : String,
+              image : String,
+              title : String,
+              isOnly : Boolean,
+              isDubbing : Boolean,
+              isUncut : Boolean,
+              theme : String,
+            }, ..........
+          ],
+          populs : [
+            {
+              id : String,
+              image : String,
+              title : String.
+              isOnly : Boolean,
+              isDubbing : Boolean,
+              isUncut : Boolean,
+            }, ..........
+         ]
     }
-  ]
-}
-```
-
-### 테마별 애니
-```javascript
-RES GET {
-  theme: [
-    {
-      id,
-      img,
-      title,
-      badge: []
-    }
-  ]
-}
-```
-
-### 인기 애니
-```javascript
-RES GET {
-  realTime: [
-    {
-      id,
-      img,
-      title,
-      badge: []
-    }
-  ],
-  week: [
-    {
-      id,
-      img,
-      title,
-      badge: []
-    }
-  ]
-}
+)
 ```
 
 ## 메인 페이지, 태그 검색 페이지
