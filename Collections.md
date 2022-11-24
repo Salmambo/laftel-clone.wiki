@@ -1,21 +1,19 @@
-## infoes
+## items
 ### 애니메이션 기본 정보
 ```javascript
 // _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
-const infoSchema = new Schema(
+const itemSchema = new Schema(
   {
-    // 이슈에 기록한 애니메이션 포스터
-    image: { type: String, required: "info has image:String" },
+    // 포스터 모양의 이미지
+    image: { type: String, required: "item has image:String" },
     // 애니메이션 제목
-    title: { type: String, required: "info has title:String" },
+    title: { type: String, required: "item has title:String" },
     // 애니메이션 줄거리
-    story: { type: String, required: "info has story:String" },
-    // 메인페이지에서 분류될 테마
-    theme: String,
+    story: { type: String, required: "item has story:String" },
     // 애니메이션 장르
-    genre: { type: [String], required: "info has genre:[String]" },
+    genre: { type: [String], required: "item has genre:[String]" },
     // 애니메이션 태그
-    tags: { type: [String], required: "info has tags:[String]" },
+    tags: { type: [String], required: "item has tags:[String]" },
     // 애니메이션 출시타입 - enum 참고
     releaseType: {
       type: String,
@@ -36,19 +34,72 @@ const infoSchema = new Schema(
     isUncut: Boolean,
     // 광고 여부
     isAd: Boolean,
-    // 메인페이지에서 대문 슬라이드로 쓰이는지
-    isMain: Boolean,
-    // 대문 슬라이드로 쓰일 때 들어갈 제목 이미지
-    subImg: String,
-    // 대문 슬라이드로 쓰일 때 들어갈 한 줄 소개
-    desc: String,
+    // 청불 여부
+    isAdult: Boolean,
     // 평균 평점
     stars: { type: Number, required: true, default: 0 },
-    // 누적 조회수
-    views: { type: Number, required: true, default: 0 },
   },
   {
-    collection: "infoes",
+    collection: "items",
+    timestamps: true,
+  }
+);
+```
+## posters
+### 메인 슬라이드
+```javascript
+// _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
+const posterSchema = new Schema(
+  {
+    // item._id - ref가 필요한가...
+    item: { type: Schema.Types.ObjectId, ref: "items", required: true },
+    // 슬라이드에 쓰일 이미지
+    image: { type: String, required: true },
+    // 슬라이드에 들어갈 제목 이미지
+    logo: { type: String, required: true },
+    // 광고문구?
+    content: { type: String, required: true },
+    // 보러가기 등
+    buttonText: { type: String, required: true },
+  },
+  {
+    collection: "posters",
+    timestamps: true,
+  }
+);
+```
+## themes
+### 메인 슬라이드
+```javascript
+// _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
+const themeSchema = new Schema(
+  {
+    // 각 테마에 분류될 아이템 리스트
+    items: [{ type: Schema.Types.ObjectId, ref: "items", required: true }],
+    // 그 테마의 제목
+    title: { type: String, required: true },
+  },
+  {
+    collection: "themes",
+    timestamps: true,
+  }
+);
+```
+## views
+### 메인 슬라이드
+```javascript
+// _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
+const viewSchema = new Schema(
+  {
+    // 아이템마다 배당하기 위한 item._id
+    item: { type: Schema.Types.ObjectId, ref: "items", required: true },
+    // 실시간 인기순을 위한 조회수
+    dailyView: { type: Number, required: true, default: 0 },
+    // 역대 인기순을 위한 조회수
+    totalView: { type: Number, required: true, default: 0 },
+  },
+  {
+    collection: "views",
     timestamps: true,
   }
 );
