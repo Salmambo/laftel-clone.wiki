@@ -69,7 +69,7 @@ const posterSchema = new Schema(
 );
 ```
 ## themes
-### 메인 슬라이드
+### 테마
 ```javascript
 // _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
 const themeSchema = new Schema(
@@ -86,7 +86,7 @@ const themeSchema = new Schema(
 );
 ```
 ## views
-### 메인 슬라이드
+### 조회수
 ```javascript
 // _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
 const viewSchema = new Schema(
