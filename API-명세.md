@@ -33,7 +33,7 @@ res.status(200).json(
             // 슬라이드의 광고 문구
             "content": String,
             // 슬라이드의 버튼 문구
-            "buttonText": "보러가기",
+            "buttonText": String,
 
             // _id, createdAt, updatedAt, __v도 전달되긴 함
         }, ........
@@ -49,15 +49,15 @@ res.status(200).json(
                 // 애니메이션 제목
                 "title": String,
                 // TVA인지 라이트애니인지 등
-                "releaseType": "TVA",
+                "releaseType": String,
                 // 독점 여부
-                "isOnly": false,
+                "isOnly": Boolean,
                 // 더빙 여부
-                "isDubbing": false,
+                "isDubbing": Boolean,
                 // 무삭제 여부
-                "isUncut": false,
+                "isUncut": Boolean,
                 // 성인 여부
-                "isAdult": false,
+                "isAdult": Boolean,
 
                 // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
             }, ........
@@ -72,20 +72,21 @@ res.status(200).json(
             {
                 "item": {
                     // 애니메이션 id
-                    "_id": "63836cf39d1f222aa686afdc",
+                    "_id": String,
                     // 썸네일 이미지
-                    "thumnail": "https://thumbnail.laftel.net/items/full/f49a79d9-4e0d-49ff-8720-262b1b185d6e.jpg",
+                    "thumnail": String,
                     // 애니메이션 제목
-                    "title": "모브사이코 100 3기",
-                    "releaseType": "TVA",
+                    "title": String,
+                    // TVA인지 라이트애니인지 등
+                    "releaseType": String,
                     // 독점 여부
-                    "isOnly": false,
+                    "isOnly": Boolean,
                     // 더빙 여부
-                    "isDubbing": false,
+                    "isDubbing": Boolean,
                     // 무삭제 여부
-                    "isUncut": false,
+                    "isUncut": Boolean,
                     // 성인 여부
-                    "isAdult": false,
+                    "isAdult": Boolean,
 
                     // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
                 },
@@ -98,20 +99,21 @@ res.status(200).json(
             {
                 "item": {
                     // 애니메이션 id
-                    "_id": "63836cf39d1f222aa686afdc",
+                    "_id": String,
                     // 썸네일 이미지
-                    "thumnail": "https://thumbnail.laftel.net/items/full/f49a79d9-4e0d-49ff-8720-262b1b185d6e.jpg",
+                    "thumnail": String,
                     // 애니메이션 제목
-                    "title": "모브사이코 100 3기",
-                    "releaseType": "TVA",
+                    "title": String,
+                    // TVA인지 라이트애니인지 등
+                    "releaseType": String,
                     // 독점 여부
-                    "isOnly": false,
+                    "isOnly": Boolean,
                     // 더빙 여부
-                    "isDubbing": false,
+                    "isDubbing": Boolean,
                     // 무삭제 여부
-                    "isUncut": false,
+                    "isUncut": Boolean,
                     // 성인 여부
-                    "isAdult": false,
+                    "isAdult": Boolean,
 
                     // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
                 },
@@ -119,6 +121,8 @@ res.status(200).json(
                 // _id, dailyView, totalView, createdAt, updatedAt, __v도 전달되긴 함
             }, .........
         ],
+    }
+}
 )
 ```
 
