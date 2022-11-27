@@ -6,10 +6,16 @@ const itemSchema = new Schema(
   {
     // 포스터 모양의 이미지
     image: { type: String, required: "item has image:String" },
+    // 썸네일 이미지
+    thumnail: { type: String, required: "item has thumnail:String" },
     // 애니메이션 제목
     title: { type: String, required: "item has title:String" },
     // 애니메이션 줄거리
-    story: { type: String, required: "item has story:String" },
+    story: {
+      type: String,
+      required: "item has story:String",
+      default: "줄거리 정보가 없는 작품이에요.",
+    },
     // 애니메이션 장르
     genre: { type: [String], required: "item has genre:[String]" },
     // 애니메이션 태그
@@ -18,7 +24,7 @@ const itemSchema = new Schema(
     releaseType: {
       type: String,
       required: false,
-      enum: ["TVA", "극장판", "OVA", "라이트애니"],
+      enum: ["TVA", "극장판", "OVA", "라이트애니", "기타"],
     },
     // 메인페이지에서 분류될 요일 - enum 참고
     updateDay: {
@@ -51,7 +57,7 @@ const itemSchema = new Schema(
 // _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
 const posterSchema = new Schema(
   {
-    // item._id - ref가 필요한가...
+    // item._id - ref가 필요한가... => 예고편과 소장 때문에 다른 방식이어야 될 수도...
     item: { type: Schema.Types.ObjectId, ref: "items", required: true },
     // 슬라이드에 쓰일 이미지
     image: { type: String, required: true },
