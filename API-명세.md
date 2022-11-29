@@ -17,8 +17,10 @@ RES POST BODY {
 ```
 ## 메인 페이지
 
-### GET /api/main
+### 메인
 ```javascript
+GET /api/main
+
 res.status(200).json(
 {
     // 슬라이드
@@ -38,31 +40,6 @@ res.status(200).json(
             // _id, createdAt, updatedAt, __v도 전달되긴 함
         }, ........
     ],
-    // 요일별
-    "days": {
-        "mon": [
-            {
-                // 애니메이션 id
-                "_id": String,
-                // 썸네일 이미지
-                "thumnail": String,
-                // 애니메이션 제목
-                "title": String,
-                // TVA인지 라이트애니인지 등
-                "releaseType": String,
-                // 독점 여부
-                "isOnly": Boolean,
-                // 더빙 여부
-                "isDubbing": Boolean,
-                // 무삭제 여부
-                "isUncut": Boolean,
-                // 성인 여부
-                "isAdult": Boolean,
-
-                // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
-            }, ........
-        ], .........
-    },
     // 테마별 ...업데이트 예정
     "themes": [],
     // 인기 애니
@@ -123,6 +100,37 @@ res.status(200).json(
         ],
     }
 }
+)
+```
+### 요일별
+```javascript
+GET /api/days
+
+res.status(200).json(
+{
+    "mon": [
+        {
+            // 애니메이션 id
+            "_id": String,
+            // 썸네일 이미지
+            "thumnail": String,
+            // 애니메이션 제목
+            "title": String,
+            // TVA인지 라이트애니인지 등
+            "releaseType": String,
+            // 독점 여부
+            "isOnly": Boolean,
+            // 더빙 여부
+            "isDubbing": Boolean,
+            // 무삭제 여부
+            "isUncut": Boolean,
+            // 성인 여부
+            "isAdult": Boolean,
+
+            // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
+        }, ........
+    ], .........
+},
 )
 ```
 
