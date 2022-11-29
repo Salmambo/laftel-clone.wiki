@@ -127,23 +127,67 @@ res.status(200).json(
 ```
 
 ## 메인 페이지, 태그 검색 페이지
+### 메인 검색
+```javascript
+GET /api/main/search
+
+req.query { keyword : String }
+
+res.status(200).json(
+[
+    {
+        // 애니메이션 id
+        "_id": String,
+        // 썸네일 이미지
+        "thumnail": String,
+        // 애니메이션 제목
+        "title": String,
+        // TVA인지 라이트애니인지 등
+        "releaseType": String,
+        // 독점 여부
+        "isOnly": Boolean,
+        // 더빙 여부
+        "isDubbing": Boolean,
+        // 무삭제 여부
+        "isUncut": Boolean,
+        // 성인 여부
+        "isAdult": Boolean,
+
+        // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
+    }, ........
+]
+)
+```
 ### 태그 검색, 검색 API
 ```javascript
-REQ GET
-header["genre"] = ["drama", "comic"]
-```
-안되면 파라미터로 변경
-```javascript
-RES GET {
-  animes: [
+GET 
+
+req.headers["genre"] = ["drama", "comic"]
+
+res.status(200).json(
+[
     {
-      id,
-      img,
-      title,
-      badge: []
-    }
-  ]
-}
+        // 애니메이션 id
+        "_id": String,
+        // 썸네일 이미지
+        "thumnail": String,
+        // 애니메이션 제목
+        "title": String,
+        // TVA인지 라이트애니인지 등
+        "releaseType": String,
+        // 독점 여부
+        "isOnly": Boolean,
+        // 더빙 여부
+        "isDubbing": Boolean,
+        // 무삭제 여부
+        "isUncut": Boolean,
+        // 성인 여부
+        "isAdult": Boolean,
+
+        // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
+    }, ........
+]
+)
 ```
 
 ## 디테일 페이지
