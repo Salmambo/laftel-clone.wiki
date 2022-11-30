@@ -166,12 +166,24 @@ res.status(200).json(
 ]
 )
 ```
-### 태그 검색, 검색 API
+### 태그 검색
 ```javascript
-GET 
+GET /api/main/finder
 
-req.headers["genre"] = ["drama", "comic"]
+req.headers {
+    // 다음 스크롤에 뿌리기 위해, 먼저 주어진 데이터 배열 중 가장 마지막 요소의 _id
+    _id?: String,
+    // +로 선택된 장르
+    genre: "String String ......", // 장르가 여러 개면 공백으로 구분
+    // -로 선택된 장르
+    xgenre: "String String ......", // 장르가 여러 개면 공백으로 구분
+    // +로 선택된 태그
+    tags: "String String ......", // 태그가 여러 개면 공백으로 구분
+    // -로 선택된 태그
+    xtags: "String String ......", // 태그가 여러 개면 공백으로 구분
+}
 
+// req.headers._id가 없는 경우 - 태그 검색을 했을 때
 res.status(200).json(
 [
     {
@@ -195,6 +207,36 @@ res.status(200).json(
         // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
     }, ........
 ]
+)
+
+// req.headers._id가 있는 경우 - 스크롤을 내렸을 때
+res.status(200).json(
+{
+    // 검색 결과 총 수량
+    count: Number,
+    items: [
+              {
+                  // 애니메이션 id
+                  "_id": String,
+                  // 썸네일 이미지
+                  "thumnail": String,
+                  // 애니메이션 제목
+                  "title": String,
+                  // TVA인지 라이트애니인지 등
+                  "releaseType": String,
+                  // 독점 여부
+                  "isOnly": Boolean,
+                  // 더빙 여부
+                  "isDubbing": Boolean,
+                  // 무삭제 여부
+                  "isUncut": Boolean,
+                  // 성인 여부
+                  "isAdult": Boolean,
+
+                  // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
+              }, ........
+          ]
+}
 )
 ```
 
