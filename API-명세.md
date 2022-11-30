@@ -15,8 +15,8 @@ RES POST BODY {
   password
 }
 ```
-## 메인 페이지
 
+## 메인 페이지
 ### 메인
 ```javascript
 GET /api/main
@@ -104,7 +104,7 @@ res.status(200).json(
 ```
 ### 요일별
 ```javascript
-GET /api/days
+GET /api/main/days
 
 res.status(200).json(
 {
@@ -133,9 +133,7 @@ res.status(200).json(
 },
 )
 ```
-
-## 메인 페이지, 태그 검색 페이지
-### 메인 검색
+### 제목 검색
 ```javascript
 GET /api/main/search
 
@@ -166,7 +164,7 @@ res.status(200).json(
 ]
 )
 ```
-### 태그 검색
+### 장르/태그 검색
 ```javascript
 GET /api/main/finder
 
