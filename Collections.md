@@ -4,18 +4,10 @@
 // _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
 const itemSchema = new Schema(
   {
-    // 포스터 모양의 이미지
-    image: { type: String, required: "item has image:String" },
     // 썸네일 이미지
     thumnail: { type: String, required: "item has thumnail:String" },
     // 애니메이션 제목
     title: { type: String, required: "item has title:String" },
-    // 애니메이션 줄거리
-    story: {
-      type: String,
-      required: "item has story:String",
-      default: "줄거리 정보가 없는 작품이에요.",
-    },
     // 애니메이션 장르
     genre: { type: [String], required: "item has genre:[String]" },
     // 애니메이션 태그
@@ -42,8 +34,6 @@ const itemSchema = new Schema(
     isAd: Boolean,
     // 청불 여부
     isAdult: Boolean,
-    // 평균 평점
-    stars: { type: Number, required: true, default: 0 },
   },
   {
     collection: "items",
@@ -106,6 +96,75 @@ const viewSchema = new Schema(
   },
   {
     collection: "views",
+    timestamps: true,
+  }
+);
+```
+## videos
+### 애니메이션 상세 정보
+```javascript
+// _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
+const videoSchema = new Schema(
+  {
+    // 상세를 찾아올 item._id
+    item: { type: Schema.Types.ObjectId, ref: "items", required: true, index: true },
+    // 포스터 모양의 이미지
+    image: { type: String, required: true },
+    // 애니메이션 줄거리
+    story: {
+      type: String,
+      required: "item has story:String",
+      default: "줄거리 정보가 없는 작품이에요.",
+    },
+    // 평균 평점
+    stars: { type: Number, required: true, default: 0 },
+  },
+  {
+    collection: "videos",
+    timestamps: true,
+  }
+);
+```
+## episodes
+### 애니메이션 0화 정보
+```javascript
+// _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
+const episodeSchema = new Schema(
+  {
+    // 같은 애니끼리 묶기 위한 video._id
+    video: { type: Schema.Types.ObjectId, ref: "videos", required: true, index: true },
+    // 몇 화인지 번호
+    number: { type: Number, required: true },
+    // 해당 편의 제목
+    title: { type: String, required: true },
+    // 해당 편의 썸네일
+    thumbnail: { type: String, required: true },
+    // 원래는 영상을 담을 곳을 따로 만들어야겠지만... 라프텔 스트리밍 링크
+    link: { type: String, required: true },
+  },
+  {
+    collection: "episodes",
+    timestamps: true,
+  }
+);
+```
+## posts
+### 애니메이션 평가
+```javascript
+// _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
+const episodeSchema = new Schema(
+  {
+    // 같은 애니끼리 묶기 위한 video._id
+    video: { type: Schema.Types.ObjectId, ref: "videos", required: true, index: true },
+    // 평가를 쓴 유저 정보 - 닉네임, 이메일, 프로필사진
+    user: { type: { nickname: String, email: String, image: String }, required: true },
+    // 평점
+    star: { type: Number, required: true },
+    // 좋아요
+    likes: { type: Number, required: true },
+  },
+  {
+    collection: "posts",
     timestamps: true,
   }
 );
