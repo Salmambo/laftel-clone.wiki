@@ -107,8 +107,8 @@ res.status(200).json(
 GET /api/main/days
 
 res.status(200).json(
-{
-    "mon": [
+[
+    [
         {
             // 애니메이션 id
             "_id": String,
@@ -130,7 +130,7 @@ res.status(200).json(
             // image, story, genre, tags, updateDay, stars, createdAt, updatedAt, __v도 전달되긴 함
         }, ........
     ], .........
-},
+]
 )
 ```
 ### 제목 검색
