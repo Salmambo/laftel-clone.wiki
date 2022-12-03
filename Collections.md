@@ -47,8 +47,10 @@ const itemSchema = new Schema(
 // _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
 const posterSchema = new Schema(
   {
-    // item._id - ref가 필요한가... => 예고편과 소장 때문에 다른 방식이어야 될 수도...
-    item: { type: Schema.Types.ObjectId, ref: "items", required: true },
+    // 연결될 애니 id
+    item: { type: Schema.Types.ObjectId, ref: "items", required: false },
+    // 연결될 외부 링크
+    link: { type: String, required: false },
     // 슬라이드에 쓰일 이미지
     image: { type: String, required: true },
     // 슬라이드에 들어갈 제목 이미지
