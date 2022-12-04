@@ -160,6 +160,8 @@ const reviewSchema = new Schema(
     item: { type: Schema.Types.ObjectId, ref: "items", required: true, index: true },
     // 평가를 쓴 유저 정보 - 닉네임, 이메일, 프로필사진
     user: { type: { nickname: String, email: String, image: String }, required: true },
+    // 내용
+    content: { type: String, required: true },
     // 평점
     star: { type: Number, required: true },
     // 좋아요
