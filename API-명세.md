@@ -226,24 +226,14 @@ res.status(200).json(
     {
         // 애니메이션 id
         "_id": String,
-        // 썸네일 이미지
-        "thumnail": String,
         // 애니메이션 제목
         "title": String,
-        // TVA인지 라이트애니인지 등
-        "releaseType": String,
         // 독점 여부
         "isOnly": Boolean,
-        // 더빙 여부
-        "isDubbing": Boolean,
-        // 무삭제 여부
-        "isUncut": Boolean,
-        // 광고 여부
-        "isAd": Boolean,
         // 성인 여부
         "isAdult": Boolean,
-
-        // genre, tags, updateDay, createdAt, updatedAt, __v도 전달되긴 함
+        // 이미지
+        "image": String
     }, ........
 ]
 )
@@ -258,24 +248,14 @@ res.status(200).json(
               {
                   // 애니메이션 id
                   "_id": String,
-                  // 썸네일 이미지
-                  "thumnail": String,
                   // 애니메이션 제목
                   "title": String,
-                  // TVA인지 라이트애니인지 등
-                  "releaseType": String,
                   // 독점 여부
                   "isOnly": Boolean,
-                  // 더빙 여부
-                  "isDubbing": Boolean,
-                  // 무삭제 여부
-                  "isUncut": Boolean,
-                  // 광고 여부
-                  "isAd": Boolean,
                   // 성인 여부
                   "isAdult": Boolean,
-
-                  // genre, tags, updateDay, createdAt, updatedAt, __v도 전달되긴 함
+                  // 이미지
+                  "image": String
               }, ........
           ]
 }
