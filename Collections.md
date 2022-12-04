@@ -134,7 +134,7 @@ const videoSchema = new Schema(
 const episodeSchema = new Schema(
   {
     // 같은 애니끼리 묶기 위한 video._id
-    video: { type: Schema.Types.ObjectId, ref: "videos", required: true, index: true },
+    item: { type: Schema.Types.ObjectId, ref: "items", required: true, index: true },
     // 몇 화인지 번호
     number: { type: Number, required: true },
     // 해당 편의 제목
@@ -150,23 +150,23 @@ const episodeSchema = new Schema(
   }
 );
 ```
-## posts
+## reviews
 ### 애니메이션 평가
 ```javascript
 // _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
-const episodeSchema = new Schema(
+const reviewSchema = new Schema(
   {
     // 같은 애니끼리 묶기 위한 video._id
-    video: { type: Schema.Types.ObjectId, ref: "videos", required: true, index: true },
+    item: { type: Schema.Types.ObjectId, ref: "items", required: true, index: true },
     // 평가를 쓴 유저 정보 - 닉네임, 이메일, 프로필사진
     user: { type: { nickname: String, email: String, image: String }, required: true },
     // 평점
     star: { type: Number, required: true },
     // 좋아요
-    likes: { type: Number, required: true },
+    likes: { type: Number, required: true, default: 0 },
   },
   {
-    collection: "posts",
+    collection: "reviews",
     timestamps: true,
   }
 );
