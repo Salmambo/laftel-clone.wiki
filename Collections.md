@@ -7,9 +7,9 @@ const itemSchema = new Schema(
     // 썸네일 이미지
     thumnail: { type: String, required: "item has thumnail:String" },
     // 애니메이션 제목
-    title: { type: String, required: "item has title:String" },
+    title: { type: String, required: true, default: [] },
     // 애니메이션 장르
-    genre: { type: [String], required: "item has genre:[String]" },
+    genre: { type: [String], required: true, default: [] },
     // 애니메이션 태그
     tags: { type: [String], required: "item has tags:[String]" },
     // 애니메이션 출시타입 - enum 참고
