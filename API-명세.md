@@ -203,7 +203,7 @@ res.status(200).json(
 ]
 )
 ```
-### 장르/태그 검색
+### 장르/태그 검색 (현재 최대 20개 응답)
 ```javascript
 GET /api/main/finder
 
@@ -211,13 +211,13 @@ req.headers {
     // 다음 스크롤에 뿌리기 위해, 먼저 주어진 데이터 배열 중 가장 마지막 요소의 _id
     _id?: String,
     // +로 선택된 장르
-    genre: "String String ......", // 장르가 여러 개면 공백으로 구분 **base64
+    genre?: "String String ......", // 장르가 여러 개면 공백으로 구분 **base64
     // -로 선택된 장르
-    xgenre: "String String ......", // 장르가 여러 개면 공백으로 구분 **base64
+    xgenre?: "String String ......", // 장르가 여러 개면 공백으로 구분 **base64
     // +로 선택된 태그
-    tags: "String String ......", // 태그가 여러 개면 공백으로 구분 **base64
+    tags?: "String String ......", // 태그가 여러 개면 공백으로 구분 **base64
     // -로 선택된 태그
-    xtags: "String String ......", // 태그가 여러 개면 공백으로 구분 **base64
+    xtags?: "String String ......", // 태그가 여러 개면 공백으로 구분 **base64
 }
 
 // req.headers._id가 있는 경우 - 스크롤을 내렸을 때
@@ -261,7 +261,7 @@ res.status(200).json(
 }
 )
 ```
-### 테마 추천
+### 테마 추천 (현재 7개)
 ```javascript
 GET /api/main/themes
 
@@ -278,7 +278,7 @@ res.status(200).json(
 ]
 )
 ```
-### 테마 상세
+### 테마 상세 (현재 5개씩)
 ```javascript
 GET /api/main/themes/:_id
 
@@ -310,30 +310,145 @@ res.status(200).json(
 ```
 
 ## 디테일 페이지
-### 디테일 API
+### 애니 정보
 ```javascript
-RES GET {
-  img
-  title,
-  star,
-  genre,
-  age,
-  story,
-  tags: []
-  episodes: [
-    {
-      titile,
-      date,
-      src
-    }
-  ],
-  comments: [
-    name,
-    date,
-    star,
-    comment,
-    production,
-    release
-  ]
+GET /api/main/item/:_id
+
+req.params { _id: String } // 아이템 id
+
+res.status(200).json(
+{
+    // 애니메이션 id
+    "_id": String,
+    // 애니메이션 제목
+    "title": String,
+    // 애니메이션 장르
+    "genre": [String],
+    // TVA인지 라이트애니인지 등
+    "releaseType": String,
+    // 독점 여부
+    "isOnly": Boolean,
+    // 광고 여부
+    "isAd": Boolean,
+    // 성인 여부
+    "isAdult": Boolean,
+    // 포스터 모양의 기본 이미지
+    "image": String,
+    // 줄거리
+    "story": String,
+    // 평균 평점
+    "stars": Number,
 }
+)
+```
+### 에피소드 (현재 나히아 6기만 가능)
+```javascript
+GET /api/main/item/:_id/episodes
+
+req.params { _id: String } // 아이템 id
+
+res.status(200).json(
+[
+    {
+        // 화수? 편수? 1화, 2화, 3화 등등
+        "number": Number,
+        // 해당 편 제목
+        "title": String,
+        // 해당 편 썸네일 (현재 "#"으로 저장됨)
+        "thumbnail": String,
+        // 해당 편 스트리밍 링크
+        "link": String,
+        // 등록일 (toDateString()으로 뽑거나 slice(0, 10)으로 잘라서 쓸 수 있음)
+        "createdAt": String,
+
+        // _id, item, updatedAt, __v도 전달되긴 함
+    }, ........
+)
+```
+### 스트리밍 링크 접속시 조회수 반영
+```javascript
+PUT /api/main/item/:_id/episodes
+
+req.params { _id: String } // 아이템 id
+
+res.status(200)
+```
+### 사용자 평 작성 (테스트 미실시 - 요청값 변경될 수 있음)
+```javascript
+POST /api/main/item/:_id/reviews
+
+req.params { _id: String } // 아이템 id
+req.body { content: String, star: String }
+req.cookies?headers? { accessToken:String || userInfo:{nickname,email,image} } // 글쓴이
+
+res.status(201)
+```
+### 사용자 평
+```javascript
+GET /api/main/item/:_id/reviews
+
+req.params { _id: String } // 아이템 id
+
+res.status(200).json(
+[
+    {
+        // 해당 평 id
+        _id: String,
+        // 글쓴이
+        user: {
+                  // 이름
+                  nickname: String,
+                  // 이메일
+                  email: String,
+                  // 프로필 사진
+                  image: String
+              },
+        // 게시글
+        content: String,
+        // 평점
+        star: Number,
+        // 좋아요
+        likes: Number,
+        // 등록일 (updatedAt과 다르면 수정됨 메시지 출력하는 용도)
+        createdAt: String,
+        // 수정일 (현재 일자와 비교해서 작성일이 얼마 전인지 출력하는 용도)
+        updatedAt: String,
+
+        // item, __v도 전달되긴 함
+    }, ........
+]
+)
+```
+### 비슷한 작품 (현재 최대 6개 응답)
+```javascript
+GET /api/main/item/:_id/related
+
+req.params { _id: String } // 아이템 id
+
+res.status(200).json(
+[
+    {
+        // 디테일을 불러오기 위한 애니 id
+        "_id": String,
+        // 썸네일
+        "thumbnail": String,
+        // 애니 제목
+        "title": String,
+        // 애니 출시타입
+        "releaseType": String,
+        // 독점 여부
+        "isOnly": Boolean,
+        // 더빙 여부
+        "isDubbing": Boolean,
+        // 무삭제 여부
+        "isUncut": Boolean,
+        // 광고 여부
+        "isAd": Boolean,
+        // 청불 여부
+        "isAdult": Boolean,
+
+        // genre, tags, updateDay, createdAt, updatedAt, __v도 전달되긴 함
+    }, ........
+]
+)
 ```
