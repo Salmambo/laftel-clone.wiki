@@ -40,7 +40,7 @@ res.status(200).json(
             // _id, createdAt, updatedAt, __v도 전달되긴 함
         }, ........
     ],
-    // 테마별 ...업데이트 예정
+    // 테마별 (현재 5개 묶음 5개)
     "themes": [
         {
             // 테마에 든 애니들
@@ -70,7 +70,7 @@ res.status(200).json(
             // 테마 제목
             "title": "first",
 
-            // _id, createdAt, updatedAt, __v도 전달되긴 함
+            // description, _id, createdAt, updatedAt, __v도 전달되긴 함
         }, ........
     ],
     // 인기 애니
