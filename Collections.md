@@ -76,6 +76,8 @@ const themeSchema = new Schema(
     items: [{ type: Schema.Types.ObjectId, ref: "items", required: true }],
     // 그 테마의 제목
     title: { type: String, required: true },
+    // 테마 설명
+    description: { type: String, required: true },
   },
   {
     collection: "themes",
