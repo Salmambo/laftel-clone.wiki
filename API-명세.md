@@ -26,8 +26,8 @@ res.status(200).json(
     // 슬라이드
     "posters": [
         {
-            // 슬라이드에 나온 애니메이션의 id
-            "item": String,
+            // 슬라이드에 나온 애니메이션의 id 혹은 외부링크(현재 사전예약 사이트)
+            "item" || "link": String,
             // 슬라이드의 큰 이미지
             "image": String,
             // 슬라이드의 제목 이미지
