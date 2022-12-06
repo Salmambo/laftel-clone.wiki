@@ -383,7 +383,7 @@ req.cookies?headers? { accessToken:String || userInfo:{nickname,email,image} } /
 
 res.status(201)
 ```
-### 사용자 평
+### 사용자 평 조회
 ```javascript
 GET /api/main/item/:_id/reviews
 
@@ -418,6 +418,25 @@ res.status(200).json(
     }, ........
 ]
 )
+```
+### 사용자 평 수정 (미구현)
+```javascript
+PUT /api/main/review/:_id
+
+req.params { _id: String } // 사용자 평 id
+req.body { content: String, star: String }
+req.cookies?headers? { accessToken:String || userInfo:{nickname,email,image} } // 글쓴이
+
+res.status(200)
+```
+### 사용자 평 삭제 (미구현)
+```javascript
+DELETE /api/main/review/:_id
+
+req.params { _id: String } // 사용자 평 id
+req.cookies?headers? { accessToken:String || userInfo:{nickname,email,image} } // 글쓴이
+
+res.status(200)
 ```
 ### 비슷한 작품 (현재 최대 6개 응답)
 ```javascript
