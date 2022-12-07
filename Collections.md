@@ -135,7 +135,7 @@ const videoSchema = new Schema(
 // _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
 const episodeSchema = new Schema(
   {
-    // 같은 애니끼리 묶기 위한 video._id
+    // 같은 애니끼리 묶기 위한 item._id
     item: { type: Schema.Types.ObjectId, ref: "items", required: true, index: true },
     // 몇 화인지 번호
     number: { type: Number, required: true },
@@ -158,10 +158,10 @@ const episodeSchema = new Schema(
 // _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
 const reviewSchema = new Schema(
   {
-    // 같은 애니끼리 묶기 위한 video._id
+    // 같은 애니끼리 묶기 위한 item._id
     item: { type: Schema.Types.ObjectId, ref: "items", required: true, index: true },
-    // 평가를 쓴 유저 정보 - 닉네임, 이메일, 프로필사진
-    user: { type: { nickname: String, email: String, image: String }, required: true },
+    // 평가를 쓴 유저 정보 - 이메일
+    author: { type: String, required: true },
     // 내용
     content: { type: String, required: true },
     // 평점
@@ -171,6 +171,34 @@ const reviewSchema = new Schema(
   },
   {
     collection: "reviews",
+    timestamps: true,
+  }
+);
+```
+## users
+### 회원 정보
+```javascript
+// _id, createdAt(첫 등록일), updatedAt(최근 등록일) - 자동 생성
+const userSchema = new Schema(
+  {
+    // 이메일 - 아이디로 사용
+    email: { type: String, required: true, unique: true, index: true },
+    // 비밀번호 - 해시된 암호
+    password: { type: String, required: false },
+    // 로그인시 저장되고 accessToken 만료시 비교됨
+    refreshToken: { type: String, default: "" },
+    // 일반 계정인지 관리자 계정인지
+    role: {
+      type: String,
+      required: true,
+      default: "user",
+      enum: ["user", "admin"],
+    },
+    // 구글로 로그인했는지
+    isGmail: { type: Boolean, required: true, default: false },
+  },
+  {
+    collection: "users",
     timestamps: true,
   }
 );
