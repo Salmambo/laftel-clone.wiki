@@ -373,7 +373,7 @@ req.params { _id: String } // 아이템 id
 
 res.status(200)
 ```
-### 사용자 평 작성 (테스트 미실시 - 요청값 변경될 수 있음)
+### 사용자 평 작성 (미구현)
 ```javascript
 POST /api/main/item/:_id/reviews
 
