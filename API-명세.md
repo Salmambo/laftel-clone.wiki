@@ -1,22 +1,34 @@
-## 로그인 페이지
-### 로그인
-```javascript
-RES POST BODY {
-  email,
-  password
-}
-```
-
-## 회원가입 페이지
+## auth 페이지
 ### 회원가입
 ```javascript
-RES POST BODY {
-  email,
-  password
-}
+POST /api/main/auth/join
+
+req.body { email: String, password: String }
+
+res.status(201)
+```
+### 로그인
+```javascript
+POST /api/main/auth/login
+
+req.body { email: String, password: String }
+
+res.status(200)
+   .cookie(
+            {
+                // 평상시 쿠키를 통해 인증 받을 토큰
+                accessToken: String
+            }
+        )
+   .json(
+            {
+                // 로컬에 저장하고 accessToken 만료시 헤더로 보내줄 토큰
+                refreshToken: String
+            }
+        )
 ```
 
-## 메인 페이지
+## main 페이지
 ### 메인
 ```javascript
 GET /api/main
@@ -309,7 +321,7 @@ res.status(200).json(
 )
 ```
 
-## 디테일 페이지
+## detail 페이지
 ### 애니 정보
 ```javascript
 GET /api/main/item/:_id
@@ -421,7 +433,7 @@ res.status(200).json(
 ```
 ### 사용자 평 수정 (미구현)
 ```javascript
-PUT /api/main/review/:_id
+PUT /api/main/item/:_id/review/:_id
 
 req.params { _id: String } // 사용자 평 id
 req.body { content: String, star: String }
@@ -431,7 +443,7 @@ res.status(200)
 ```
 ### 사용자 평 삭제 (미구현)
 ```javascript
-DELETE /api/main/review/:_id
+DELETE /api/main/item/:_id/review/:_id
 
 req.params { _id: String } // 사용자 평 id
 req.cookies?headers? { accessToken:String || userInfo:{nickname,email,image} } // 글쓴이
