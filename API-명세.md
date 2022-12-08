@@ -16,14 +16,14 @@ req.body { email: String, password: String }
 res.status(200)
    .cookie(
             {
-                // 평상시 쿠키를 통해 인증 받을 토큰
-                accessToken: String
+                // 평상시 쿠키를 통해 인증 받을 토큰 - 프백 자동 전달
+                accesstoken: String
             }
         )
    .json(
             {
-                // 로컬에 저장하고 accessToken 만료시 헤더로 보내줄 토큰
-                refreshToken: String
+                // 로컬에 저장하고 accesstoken 만료시 헤더로 보내줄 토큰
+                refreshtoken: String
             }
         )
 ```
