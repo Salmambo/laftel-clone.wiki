@@ -350,6 +350,8 @@ res.status(200).json(
     "story": String,
     // 평균 평점
     "stars": Number,
+    // 사용자평 개수
+    "reviewAmount": Number,
 }
 )
 ```
