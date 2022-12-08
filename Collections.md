@@ -122,6 +122,8 @@ const videoSchema = new Schema(
     },
     // 평균 평점
     stars: { type: Number, required: true, default: 0 },
+    // 사용자평 개수
+    reviewAmount: { type: Number, required: true, default: 0 },
   },
   {
     collection: "videos",
