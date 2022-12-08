@@ -330,28 +330,46 @@ req.params { _id: String } // 아이템 id
 
 res.status(200).json(
 {
-    // 애니메이션 id
-    "_id": String,
-    // 애니메이션 제목
-    "title": String,
-    // 애니메이션 장르
-    "genre": [String],
-    // TVA인지 라이트애니인지 등
-    "releaseType": String,
-    // 독점 여부
-    "isOnly": Boolean,
-    // 광고 여부
-    "isAd": Boolean,
-    // 성인 여부
-    "isAdult": Boolean,
-    // 포스터 모양의 기본 이미지
-    "image": String,
-    // 줄거리
-    "story": String,
-    // 평균 평점
-    "stars": Number,
-    // 사용자평 개수
-    "reviewAmount": Number,
+    "video": {
+        // 애니메이션 id
+        "_id": String,
+        // 애니메이션 제목
+        "title": String,
+        // 애니메이션 장르
+        "genre": [String],
+        // TVA인지 라이트애니인지 등
+        "releaseType": String,
+        // 독점 여부
+        "isOnly": Boolean,
+        // 광고 여부
+        "isAd": Boolean,
+        // 성인 여부
+        "isAdult": Boolean,
+        // 포스터 모양의 기본 이미지
+        "image": String,
+        // 줄거리
+        "story": String,
+        // 평균 평점
+        "stars": Number,
+        // 사용자평 개수
+        "reviewAmount": Number,
+    },
+    "episodes": [
+        {
+            // 화수? 편수? 1화, 2화, 3화 등등
+            "number": Number,
+            // 해당 편 제목
+            "title": String,
+            // 해당 편 썸네일 (현재 "#"으로 저장됨)
+            "thumbnail": String,
+            // 해당 편 스트리밍 링크
+            "link": String,
+            // 등록일 (toDateString()으로 뽑거나 slice(0, 10)으로 잘라서 쓸 수 있음)
+            "createdAt": String,
+    
+            // _id, item, updatedAt, __v도 전달되긴 함
+        }, ........
+    ]
 }
 )
 ```
@@ -377,6 +395,7 @@ res.status(200).json(
 
         // _id, item, updatedAt, __v도 전달되긴 함
     }, ........
+]
 )
 ```
 ### 스트리밍 링크 접속시 조회수 반영
