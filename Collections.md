@@ -186,7 +186,7 @@ const userSchema = new Schema(
     // 비밀번호 - 해시된 암호
     password: { type: String, required: false },
     // 로그인시 저장되고 accessToken 만료시 비교됨
-    refreshToken: { type: String, default: "" },
+    refreshtoken: { type: String, default: "" },
     // 일반 계정인지 관리자 계정인지
     role: {
       type: String,
