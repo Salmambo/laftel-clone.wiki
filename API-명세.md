@@ -385,13 +385,14 @@ req.params { _id: String } // 아이템 id
 
 res.status(200)
 ```
-### 사용자 평 작성 (미구현)
+### 사용자 평 작성
 ```javascript
 POST /api/main/item/:_id/reviews
 
 req.params { _id: String } // 아이템 id
-req.body { content: String, star: String }
-req.cookies?headers? { accessToken:String || userInfo:{nickname,email,image} } // 글쓴이
+req.body { content: String, star: Number }
+// 401 에러가 한 번 떴을 때
+req.headers { refreshtoken: String }
 
 res.status(201)
 ```
@@ -407,14 +408,7 @@ res.status(200).json(
         // 해당 평 id
         _id: String,
         // 글쓴이
-        user: {
-                  // 이름
-                  nickname: String,
-                  // 이메일
-                  email: String,
-                  // 프로필 사진
-                  image: String
-              },
+        author: { email: String },
         // 게시글
         content: String,
         // 평점
@@ -436,8 +430,9 @@ res.status(200).json(
 PUT /api/main/item/:_id/review/:_id
 
 req.params { _id: String } // 사용자 평 id
-req.body { content: String, star: String }
-req.cookies?headers? { accessToken:String || userInfo:{nickname,email,image} } // 글쓴이
+req.body { content: String, star: Number }
+// 401 에러가 한 번 떴을 때
+req.headers { refreshtoken: String }
 
 res.status(200)
 ```
@@ -446,7 +441,8 @@ res.status(200)
 DELETE /api/main/item/:_id/review/:_id
 
 req.params { _id: String } // 사용자 평 id
-req.cookies?headers? { accessToken:String || userInfo:{nickname,email,image} } // 글쓴이
+// 401 에러가 한 번 떴을 때
+req.headers { refreshtoken: String }
 
 res.status(200)
 ```
