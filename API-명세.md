@@ -427,22 +427,22 @@ res.status(200).json(
 ]
 )
 ```
-### 사용자 평 수정 (미구현)
+### 사용자 평 수정
 ```javascript
-PUT /api/main/item/:_id/review/:_id
+PUT /api/main/item/:itemId/reviews/:reviewId
 
-req.params { _id: String } // 사용자 평 id
-req.body { content: String, star: Number }
+req.params { itemId: String, reviewId: String }
+req.body { content?: String, star?: Number } // 수정되는 것만 전달
 // 401 에러가 한 번 떴을 때
 req.headers { refreshtoken: String }
 
 res.status(200)
 ```
-### 사용자 평 삭제 (미구현)
+### 사용자 평 삭제
 ```javascript
-DELETE /api/main/item/:_id/review/:_id
+DELETE /api/main/item/:itemId/reviews/:reviewId
 
-req.params { _id: String } // 사용자 평 id
+req.params { itemId: String, reviewId: String }
 // 401 에러가 한 번 떴을 때
 req.headers { refreshtoken: String }
 
