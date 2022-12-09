@@ -3,7 +3,7 @@
 ```javascript
 POST /api/main/auth/join
 
-req.body { email: String, password: String }
+req.body { email: String, password: String, isLaftel: Boolean, isInfo: Boolean, isEvent: Boolean }
 
 res.status(201)
 ```
