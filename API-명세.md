@@ -221,7 +221,7 @@ GET /api/main/finder
 
 req.headers {
     // 다음 스크롤에 뿌리기 위해, 먼저 주어진 데이터 배열 중 가장 마지막 요소의 _id
-    _id?: String,
+    itemId?: String,
     // +로 선택된 장르
     genre?: "String String ......", // 장르가 여러 개면 공백으로 구분 **base64
     // -로 선택된 장르
@@ -232,7 +232,7 @@ req.headers {
     xtags?: "String String ......", // 태그가 여러 개면 공백으로 구분 **base64
 }
 
-// req.headers._id가 있는 경우 - 스크롤을 내렸을 때
+// req.headers.itemId가 있는 경우 - 스크롤을 내렸을 때
 res.status(200).json(
 [
     {
@@ -250,7 +250,7 @@ res.status(200).json(
 ]
 )
 
-// req.headers._id가 없는 경우 - 태그 검색을 했을 때
+// req.headers.itemId가 없는 경우 - 태그 검색을 했을 때
 res.status(200).json(
 {
     // 검색 결과 총 수량
@@ -292,9 +292,9 @@ res.status(200).json(
 ```
 ### 테마 상세 (현재 5개씩)
 ```javascript
-GET /api/main/themes/:_id
+GET /api/main/themes/:themeId
 
-req.params { _id: String } // 테마 id
+req.params { themeId: String } // 테마 id
 
 res.status(200).json(
 {
@@ -324,9 +324,9 @@ res.status(200).json(
 ## detail 페이지
 ### 애니 정보
 ```javascript
-GET /api/main/item/:_id
+GET /api/main/item/:itemId
 
-req.params { _id: String } // 아이템 id
+req.params { itemId: String } // 아이템 id
 
 res.status(200).json(
 {
@@ -375,9 +375,9 @@ res.status(200).json(
 ```
 ### 에피소드 (현재 나히아 6기만 가능)
 ```javascript
-GET /api/main/item/:_id/episodes
+GET /api/main/item/:itemId/episodes
 
-req.params { _id: String } // 아이템 id
+req.params { itemId: String } // 아이템 id
 
 res.status(200).json(
 [
@@ -400,17 +400,17 @@ res.status(200).json(
 ```
 ### 스트리밍 링크 접속시 조회수 반영
 ```javascript
-PUT /api/main/item/:_id/episodes
+PUT /api/main/item/:itemId/episodes
 
-req.params { _id: String } // 아이템 id
+req.params { itemId: String } // 아이템 id
 
 res.status(200)
 ```
 ### 사용자 평 작성
 ```javascript
-POST /api/main/item/:_id/reviews
+POST /api/main/item/:itemId/reviews
 
-req.params { _id: String } // 아이템 id
+req.params { itemId: String } // 아이템 id
 req.body { content: String, star: Number }
 // 401 에러가 한 번 떴을 때
 req.headers { refreshtoken: String }
@@ -419,9 +419,9 @@ res.status(201)
 ```
 ### 사용자 평 조회
 ```javascript
-GET /api/main/item/:_id/reviews
+GET /api/main/item/:itemId/reviews
 
-req.params { _id: String } // 아이템 id
+req.params { itemId: String } // 아이템 id
 
 res.status(200).json(
 [
@@ -469,9 +469,9 @@ res.status(200)
 ```
 ### 비슷한 작품 (현재 최대 6개 응답)
 ```javascript
-GET /api/main/item/:_id/related
+GET /api/main/item/:itemId/related
 
-req.params { _id: String } // 아이템 id
+req.params { itemId: String } // 아이템 id
 
 res.status(200).json(
 [
