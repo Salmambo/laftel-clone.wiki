@@ -330,7 +330,6 @@ req.params { itemId: String } // 아이템 id
 
 res.status(200).json(
 {
-    "video": {
         // 애니메이션 id
         "_id": String,
         // 애니메이션 제목
@@ -353,23 +352,6 @@ res.status(200).json(
         "stars": Number,
         // 사용자평 개수
         "reviewAmount": Number,
-    },
-    "episodes": [
-        {
-            // 화수? 편수? 1화, 2화, 3화 등등
-            "number": Number,
-            // 해당 편 제목
-            "title": String,
-            // 해당 편 썸네일 (현재 "#"으로 저장됨)
-            "thumbnail": String,
-            // 해당 편 스트리밍 링크
-            "link": String,
-            // 등록일 (toDateString()으로 뽑거나 slice(0, 10)으로 잘라서 쓸 수 있음)
-            "createdAt": String,
-    
-            // _id, item, updatedAt, __v도 전달되긴 함
-        }, ........
-    ]
 }
 )
 ```
