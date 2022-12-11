@@ -410,8 +410,8 @@ res.status(200).json(
     {
         // 해당 평 id
         _id: String,
-        // 글쓴이
-        author: { email: String },
+        // 글쓴이 이메일
+        author: String,
         // 게시글
         content: String,
         // 평점
