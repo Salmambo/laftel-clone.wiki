@@ -300,6 +300,8 @@ res.status(200).json(
 {
     // 테마 제목
     "title": String,
+    // 테마 설명
+    "description": String,
     // 테마에 든 애니들
     "items": [
         {
