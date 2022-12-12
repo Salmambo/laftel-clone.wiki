@@ -13,15 +13,10 @@ POST /api/main/auth/login
 
 req.body { email: String, password: String }
 
-res.status(200)
-   .cookie(
+res.status(200).json(
             {
-                // 평상시 쿠키를 통해 인증 받을 토큰 - 프백 자동 전달
-                accesstoken: String
-            }
-        )
-   .json(
-            {
+                // 만료됐든 아니든 로그인된 유저면 헤더로 보내줄 토큰
+                accesstoken: String,
                 // 로컬에 저장하고 accesstoken 만료시 헤더로 보내줄 토큰
                 refreshtoken: String
             }
@@ -396,8 +391,9 @@ POST /api/main/item/:itemId/reviews
 
 req.params { itemId: String } // 아이템 id
 req.body { content: String, star: Number }
+req.headers { accesstoken: String }
 // 401 에러가 한 번 떴을 때
-req.headers { refreshtoken: String }
+req.headers { accesstoken: String, refreshtoken: String }
 
 res.status(201)
 ```
@@ -406,6 +402,9 @@ res.status(201)
 GET /api/main/item/:itemId/reviews
 
 req.params { itemId: String } // 아이템 id
+req.headers { accesstoken: String }
+// 401 에러가 한 번 떴을 때
+req.headers { accesstoken: String, refreshtoken: String }
 
 res.status(200).json(
 [
@@ -436,8 +435,9 @@ PUT /api/main/item/:itemId/reviews/:reviewId
 
 req.params { itemId: String, reviewId: String }
 req.body { content?: String, star?: Number } // 수정되는 것만 전달
+req.headers { accesstoken: String }
 // 401 에러가 한 번 떴을 때
-req.headers { refreshtoken: String }
+req.headers { accesstoken: String, refreshtoken: String }
 
 res.status(200)
 ```
@@ -446,8 +446,9 @@ res.status(200)
 DELETE /api/main/item/:itemId/reviews/:reviewId
 
 req.params { itemId: String, reviewId: String }
+req.headers { accesstoken: String }
 // 401 에러가 한 번 떴을 때
-req.headers { refreshtoken: String }
+req.headers { accesstoken: String, refreshtoken: String }
 
 res.status(200)
 ```
