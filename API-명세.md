@@ -18,9 +18,32 @@ res.status(200).json(
                 // 만료됐든 아니든 로그인된 유저면 헤더로 보내줄 토큰
                 accesstoken: String,
                 // 로컬에 저장하고 accesstoken 만료시 헤더로 보내줄 토큰
-                refreshtoken: String
+                refreshtoken: String,
+                // 이메일
+                email: String,
             }
         )
+```
+### 토큰 검사
+```javascript
+// 1. 로그인이 필요한 api 요청
+req.headers { accesstoken: String }
+
+
+// 2. 401 에러로 accesstoekn 재발급 요청
+POST /api/main/auth/refresh
+
+req.headers { accesstoken: String, refreshtoken: String }
+
+req.status(200).json(
+{
+    // 새로 발급된 어세스토큰
+    accesstoken: String
+}
+)
+
+
+// 3. 에러 없이 어세스토큰을 받았으면 다시 1번으로 요청
 ```
 
 ## main 페이지
