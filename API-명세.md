@@ -31,7 +31,7 @@ req.headers { accesstoken: String }
 
 
 // 2. 401 에러로 accesstoekn 재발급 요청
-POST /api/main/auth/refresh
+GET /api/main/auth/refresh
 
 req.headers { accesstoken: String, refreshtoken: String }
 
