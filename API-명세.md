@@ -1,4 +1,20 @@
 ## auth 페이지
+### 이메일 중복검사 및 인증 번호 발급
+```javascript
+POST /api/main/auth/email
+
+req.body { email: String }
+
+res.status(201)
+```
+### 이메일 인증 번호 검사
+```javascript
+POST /api/main/auth/certify
+
+req.body { email: String, number: Number }
+
+res.status(200)
+```
 ### 회원가입
 ```javascript
 POST /api/main/auth/join
