@@ -334,7 +334,9 @@ res.status(200).json(
             // 애니 줄거리
             "story": String,
             // 평균 평점
-            "stars": Number
+            "stars": Number,
+            // 지금 재생 - 링크
+            "first": String
         },
     ]
 }
@@ -372,6 +374,8 @@ res.status(200).json(
         "stars": Number,
         // 사용자평 개수
         "reviewAmount": Number,
+        // 1화 무료보기 - 링크
+        "first": String
 }
 )
 ```
