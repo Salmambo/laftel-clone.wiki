@@ -451,14 +451,26 @@ req.headers { accesstoken: String, refreshtoken: String }
 
 res.status(200).json(
 {
-    // 로그인한 유저가 리뷰를 남긴 적이 있으면 존재
+    // 로그인한 유저가 리뷰를 남긴 적이 있으면 키값이 있고, 없으면 빈 객체
     user: {
         // 해당 평 id
         _id: String,
+        // 글쓴이 이메일
+        author: String,
+        // 게시글
+        content: String,
         // 평점
         star: Number,
+        // 좋아요
+        likes: Number,
+        // 등록일 (updatedAt과 다르면 수정됨 메시지 출력하는 용도)
+        createdAt: String,
+        // 수정일 (현재 일자와 비교해서 작성일이 얼마 전인지 출력하는 용도)
+        updatedAt: String,
+
+        // item, __v도 전달되긴 함
     },
-    // 누가 로그인했든 리뷰를 남겼든 항상 존재
+    // user의 키값이 있으면 해당 리뷰 빼고 반환
     reviews: [
         {
             // 해당 평 id
