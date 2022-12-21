@@ -433,7 +433,7 @@ res.status(200)
 POST /api/main/item/:itemId/reviews
 
 req.params { itemId: String } // 아이템 id
-req.body { content: String, star: Number }
+req.body { content?: String, star?: Number }
 req.headers { accesstoken: String }
 // 401 에러가 한 번 떴을 때
 req.headers { accesstoken: String, refreshtoken: String }
@@ -453,42 +453,38 @@ res.status(200).json(
 {
     // 로그인한 유저가 리뷰를 남긴 적이 있으면 키값이 있고, 없으면 빈 객체
     user: {
-        // 해당 평 id
-        _id: String,
+        // reviewId. 별점만 남겼을 땐 존재하지 않음
+        _id?: String,
         // 글쓴이 이메일
         author: String,
-        // 게시글
-        content: String,
-        // 평점
-        star: Number,
-        // 좋아요
-        likes: Number,
-        // 등록일 (updatedAt과 다르면 수정됨 메시지 출력하는 용도)
-        createdAt: String,
-        // 수정일 (현재 일자와 비교해서 작성일이 얼마 전인지 출력하는 용도)
-        updatedAt: String,
-
-        // item, __v도 전달되긴 함
+        // 댓글. 별점만 남겼을 땐 존재하지 않음
+        content?: String,
+        // 좋아요. 별점만 남겼을 땐 존재하지 않음
+        likes?: Number,
+        // 등록일 (updatedAt과 다르면 수정됨 메시지 출력하는 용도). 별점만 남겼을 땐 존재하지 않음
+        createdAt?: String,
+        // 수정일 (현재 일자와 비교해서 작성일이 얼마 전인지 출력하는 용도). 별점만 남겼을 땐 존재하지 않음
+        updatedAt?: String,
+        // 평점. 댓글만 남겼을 땐 존재하지 않음
+        star?: Number
     },
     // user의 키값이 있으면 해당 리뷰 빼고 반환
     reviews: [
         {
-            // 해당 평 id
-            _id: String,
+            // reviewId. 별점만 남겼을 땐 존재하지 않음
+            _id?: String,
             // 글쓴이 이메일
             author: String,
-            // 게시글
-            content: String,
-            // 평점
-            star: Number,
-            // 좋아요
-            likes: Number,
-            // 등록일 (updatedAt과 다르면 수정됨 메시지 출력하는 용도)
-            createdAt: String,
-            // 수정일 (현재 일자와 비교해서 작성일이 얼마 전인지 출력하는 용도)
-            updatedAt: String,
-
-            // item, __v도 전달되긴 함
+            // 댓글. 별점만 남겼을 땐 존재하지 않음
+            content?: String,
+            // 좋아요. 별점만 남겼을 땐 존재하지 않음
+            likes?: Number,
+            // 등록일 (updatedAt과 다르면 수정됨 메시지 출력하는 용도). 별점만 남겼을 땐 존재하지 않음
+            createdAt?: String,
+            // 수정일 (현재 일자와 비교해서 작성일이 얼마 전인지 출력하는 용도). 별점만 남겼을 땐 존재하지 않음
+            updatedAt?: String,
+            // 평점. 댓글만 남겼을 땐 존재하지 않음
+            star?: Number
         }, ........
     ]
 }
@@ -499,18 +495,31 @@ res.status(200).json(
 PUT /api/main/item/:itemId/reviews/:reviewId
 
 req.params { itemId: String, reviewId: String }
-req.body { content?: String, star?: Number } // 수정되는 것만 전달
+req.body { content?: String, star?: Number }
 req.headers { accesstoken: String }
 // 401 에러가 한 번 떴을 때
 req.headers { accesstoken: String, refreshtoken: String }
 
 res.status(200)
 ```
-### 사용자 평 삭제
+### 사용자 평 삭제 - 댓글
 ```javascript
-DELETE /api/main/item/:itemId/reviews/:reviewId
+DELETE /api/main/item/:itemId/reviews/:reviewId/review
 
 req.params { itemId: String, reviewId: String }
+req.headers { accesstoken: String }
+// 401 에러가 한 번 떴을 때
+req.headers { accesstoken: String, refreshtoken: String }
+
+res.status(200)
+```
+### 사용자 평 삭제 - 별점
+```javascript
+DELETE /api/main/item/:itemId/reviews/:reviewId/star
+// reviewId는 쓰지 않기 때문에 uri에서 빼려고 했지만, 뺐더니 에러 뜸.
+// 이유를 전혀 모르겠어서 그냥 이 상태로 사용.
+
+req.params { itemId: String, reviewId: String } // reviewId는 아무렇게 적어 보내도 됨.
 req.headers { accesstoken: String }
 // 401 에러가 한 번 떴을 때
 req.headers { accesstoken: String, refreshtoken: String }
