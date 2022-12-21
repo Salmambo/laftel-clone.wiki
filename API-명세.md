@@ -526,6 +526,19 @@ req.headers { accesstoken: String, refreshtoken: String }
 
 res.status(200)
 ```
+### 사용자 평 좋아요
+```javascript
+// 로그인만 하면 같은 리뷰에 무한히 누를 수 있음... 본인 거에도...
+// 여기도 itemId는 사실 쓰이지 않음. 단순히 uri 통일하기 위함... v2에 변경 예정.
+PATCH /api/main/item/:itemId/reviews/:reviewId
+
+req.params { itemId: String, reviewId: String }
+req.headers { accesstoken: String }
+// 401 에러가 한 번 떴을 때
+req.headers { accesstoken: String, refreshtoken: String }
+
+res.status(200)
+```
 ### 비슷한 작품 (현재 최대 6개 응답)
 ```javascript
 GET /api/main/item/:itemId/related
